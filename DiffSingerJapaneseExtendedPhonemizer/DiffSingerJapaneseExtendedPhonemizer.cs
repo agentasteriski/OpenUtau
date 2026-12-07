@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using OpenUtau.Api;
 using OpenUtau.Core.G2p;
+using OpenUtau.Core.DiffSinger.Bundled;
 
 #nullable enable
 namespace OpenUtau.Core.G2p {
@@ -238,7 +239,7 @@ namespace OpenUtau.Core.G2p {
 
 namespace OpenUtau.Core.DiffSinger {
     [Phonemizer("DiffSinger Japanese Extended Phonemizer", "DIFFS JA+", "AgentAsteriski", "JA")]
-    public class DiffSingerJapaneseExtendedPhonemizer : DiffSingerG2pPhonemizer {
+    public class DiffSingerJapaneseExtendedPhonemizer : Bundled.DiffSingerRefinedPhonemizer {
         protected override string GetDictionaryName() => "dsdict-ja.yaml";
 
         public override string GetLangCode() => "ja";
