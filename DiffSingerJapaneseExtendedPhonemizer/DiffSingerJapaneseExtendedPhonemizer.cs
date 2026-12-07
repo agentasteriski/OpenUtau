@@ -255,55 +255,5 @@ namespace OpenUtau.Core.DiffSinger {
             "ky", "gy", "sy", "zy", "ty", "dy", "ny", "hy", "fy", "by", "py", "my", "ry"
         };
 
-        // I have no idea why this doesn't work.
-        public override Result Process(Note[] notes, Note? prev, Note? next, Note? prevNeighbour, Note? nextNeighbour, Note[] prevs) {
-
- 
-            if (!partResult.TryGetValue(notes[0].position, out var phonemes)) {
-                throw new Exception("Result not found in the part");
-            }
-            var processedPhonemes = new List<Phoneme>();
-            var langCode = GetLangCode() + "/";
-
-            for (int i = 0; i < phonemes.Count; i++) {
-                var tu = phonemes[i];
-
-                if (ShouldReplacePhoneme(tu.Item1, out string replacement)) {
-                    // If phoneme should be replaced, process the replacement
-                    processedPhonemes.Add(new Phoneme() {
-                        phoneme = replacement,
-                        position = tu.Item2
-                    });
-                } else {
-                    // If no conditions are met, just add the current phoneme
-                    processedPhonemes.Add(new Phoneme() {
-                        phoneme = tu.Item1,
-                        position = tu.Item2
-                    });
-                }
-            }
-            return new Result {
-                phonemes = processedPhonemes.ToArray()
-            };
-        }
-
-        // thank you cadlaxa
-        private bool ShouldReplacePhoneme(string phoneme, out string replacement) {
-            replacement = phoneme; // Defaults to the base phoneme if not found yk
-            var langCode = GetLangCode() + "/";
-
-            // If the voicebank has the base phoneme, no replacement is needed
-            if (HasPhoneme(phoneme)) {
-                return false;
-            }
-
-            // If the base is missing, dynamically check for the "ja/" prefix
-            if (HasPhoneme(langCode + phoneme)) {
-                replacement = langCode + phoneme;
-                return true;
-            }
-
-            return false;
-        } 
     }
 }
